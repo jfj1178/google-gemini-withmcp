@@ -1,0 +1,19 @@
+servers:
+  huggingface:
+    label: "Hugging Face MCP"
+    description: "Model Context Protocol endpoint that proxies to a Hugging Face Space or Inference endpoint."
+    url: ${HUGGINGFACE_MCP_URL:-https://huggingface.co/mcp}
+    sse_path: ${HUGGINGFACE_MCP_SSE_PATH:-/sse}
+    timeout: 20
+    sse_read_timeout: 600
+    headers:
+      Authorization: "Bearer ${HUGGINGFACE_API_TOKEN:-}"
+  crawl4ai:
+    label: "Crawl4AI RAG MCP"
+    description: "Coleam00 Crawl4AI RAG server for web crawling and retrieval-augmented generation."
+    url: ${CRAWL4AI_RAG_MCP_URL:-http://127.0.0.1:8051}
+    sse_path: ${CRAWL4AI_RAG_SSE_PATH:-/sse}
+    timeout: 30
+    sse_read_timeout: 900
+    headers:
+      Authorization: "${CRAWL4AI_RAG_TOKEN:-}"
