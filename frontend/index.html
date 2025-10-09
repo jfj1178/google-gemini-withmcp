@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini with MCP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Gemini with Model Context Protocol</h1>
+    <p class="subtitle">Chat with Google Gemini and interact with configured MCP servers – all over a single HTTP port.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="gemini-panel">
+      <h2>Gemini Chat</h2>
+      <div class="chat-window" id="chat-window"></div>
+      <form id="chat-form">
+        <textarea id="chat-input" placeholder="Type your message for Gemini" rows="3"></textarea>
+        <div class="actions">
+          <button type="submit">Send</button>
+          <label>
+            Model
+            <input id="model-name" type="text" value="gemini-1.5-flash" />
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="mcp-panel">
+      <h2>MCP Servers</h2>
+      <div id="mcp-status"></div>
+      <div class="mcp-grid">
+        <div class="mcp-list">
+          <h3>Configured Servers</h3>
+          <ul id="server-list"></ul>
+        </div>
+        <div class="mcp-tools">
+          <h3>Tools</h3>
+          <select id="tool-select"></select>
+          <textarea id="tool-arguments" rows="6" placeholder='{"query": "Explain the repo"}'></textarea>
+          <button id="call-tool">Invoke Tool</button>
+          <pre id="tool-response"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Configure environment variables such as <code>GEMINI_API_KEY</code>, <code>HUGGINGFACE_API_TOKEN</code>,
+      <code>CRAWL4AI_RAG_BASE_URL</code>, and set <code>MCP_CONFIG_PATH</code> if you maintain a custom MCP registry file.
+    </p>
+  </footer>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
